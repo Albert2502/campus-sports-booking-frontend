@@ -1,29 +1,10 @@
 import { useState } from 'react';
 
 import { Card } from '../../components/ui';
-import { formatTime } from '../../lib/dates';
+import SlotButton from './SlotButton';
 
 // Phones show this many slots, then "+N intervale" (Figma).
 const PHONE_VISIBLE = 4;
-
-const STATE_LABELS = {
-  free: 'liber',
-  occupied: 'ocupat',
-  closed: 'închis',
-};
-
-const SLOT_BASE =
-  'h-10 w-[72px] rounded-lg text-sm font-bold transition-colors md:w-24';
-
-function slotClass(slot, selected) {
-  if (selected) {
-    return `${SLOT_BASE} bg-principala text-white`;
-  }
-  if (slot.availability === 'free') {
-    return `${SLOT_BASE} bg-suprafata text-text ring-1 ring-bordura hover:bg-fundal`;
-  }
-  return `${SLOT_BASE} cursor-not-allowed bg-gray-100 text-text-secundar`;
-}
 
 /** "Liber", "Selectat", "Ocupat / închis", as the slot buttons look. */
 export function SlotLegend() {
@@ -70,8 +51,6 @@ export default function FacilitySlots({
       {/* Desktop rows always show every slot; only phones collapse them. */}
       <ul className="mt-4 flex flex-wrap gap-2 md:mt-0 md:flex-1">
         {group.slots.map((slot, index) => {
-          const selected = slot.id === selectedId;
-          const time = formatTime(slot.startsAt);
           return (
             <li
               key={slot.id}
@@ -79,16 +58,12 @@ export default function FacilitySlots({
                 !expanded && index >= PHONE_VISIBLE ? 'hidden md:block' : ''
               }
             >
-              <button
-                type="button"
-                aria-label={`${time}, ${selected ? 'selectat' : STATE_LABELS[slot.availability]}`}
-                aria-pressed={selected}
-                disabled={slot.availability !== 'free'}
-                onClick={() => onSelect(slot)}
-                className={slotClass(slot, selected)}
-              >
-                {time}
-              </button>
+              <SlotButton
+                slot={slot}
+                selected={slot.id === selectedId}
+                onSelect={onSelect}
+                className="w-[72px] md:w-24"
+              />
             </li>
           );
         })}

@@ -90,6 +90,14 @@ export function ArrowLeftIcon(props) {
   );
 }
 
+export function CheckIcon(props) {
+  return (
+    <Icon {...props}>
+      <path d="m5 12 5 5 9-10" />
+    </Icon>
+  );
+}
+
 export function LogoutIcon(props) {
   return (
     <Icon {...props}>

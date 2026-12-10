@@ -65,3 +65,12 @@ export function formatPrice(price) {
   const format = Number.isInteger(price) ? INTEGER_FORMAT : DECIMAL_FORMAT;
   return `${format.format(price)} lei`;
 }
+
+/**
+ * "120 lei / oră" or "Gratuit".
+ * @param {number} price per hour
+ * @return {string}
+ */
+export function formatHourlyPrice(price) {
+  return price === 0 ? formatPrice(price) : `${formatPrice(price)} / oră`;
+}
