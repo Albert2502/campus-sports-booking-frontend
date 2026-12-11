@@ -21,6 +21,9 @@ const AuthContext = createContext(null);
 export function AuthProvider({ children }) {
   const queryClient = useQueryClient();
   const [token, setToken] = useState(readToken);
+  // True after an explicit sign-out, so ProtectedRoute does not hand the page
+  // the user left to the login page: the next user would land on it.
+  const [signedOut, setSignedOut] = useState(false);
 
   const me = useQuery({
     queryKey: ['me'],
@@ -33,6 +36,7 @@ export function AuthProvider({ children }) {
     async (email, password) => {
       const result = await loginRequest(email, password);
       saveToken(result.token);
+      setSignedOut(false);
       queryClient.setQueryData(['me'], result.user);
       setToken(result.token);
       return result.user;
@@ -42,6 +46,7 @@ export function AuthProvider({ children }) {
 
   const logout = useCallback(() => {
     clearToken();
+    setSignedOut(true);
     setToken(null);
     queryClient.clear();
   }, [queryClient]);
@@ -63,11 +68,12 @@ export function AuthProvider({ children }) {
       status,
       user: status === 'authenticated' ? me.data : null,
       error: status === 'error' ? me.error : null,
+      signedOut,
       login,
       logout,
       retry: me.refetch,
     }),
-    [status, me.data, me.error, me.refetch, login, logout],
+    [status, me.data, me.error, me.refetch, signedOut, login, logout],
   );
 
   return <AuthContext value={value}>{children}</AuthContext>;
