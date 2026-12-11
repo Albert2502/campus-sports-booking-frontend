@@ -5,6 +5,7 @@ import ProtectedRoute from './components/ProtectedRoute';
 import AdminLayout from './layouts/AdminLayout';
 import UserLayout from './layouts/UserLayout';
 import CalendarPage from './pages/CalendarPage';
+import FacilityPage from './pages/FacilityPage';
 import HomePage from './pages/HomePage';
 import LoginPage from './pages/LoginPage';
 import ChangePasswordPage from './pages/ChangePasswordPage';
@@ -30,10 +31,11 @@ export default function App() {
       >
         <Route index element={<HomePage />} />
         <Route path="calendar" element={<CalendarPage />} />
-        {/* TODO(CB-19): screen 03 Detalii facilitate. */}
+        <Route path="facilitati/:facilityId" element={<FacilityPage />} />
+        {/* TODO(CB-33): screen 04 Sumar și plată, which makes the booking. */}
         <Route
-          path="facilitati/:facilityId"
-          element={<NotReadyPage title="Detalii facilitate" />}
+          path="rezervare/:slotId"
+          element={<NotReadyPage title="Sumar și plată" />}
         />
         <Route path="profil" element={<ProfilePage />} />
         <Route path="profil/parola" element={<ChangePasswordPage />} />

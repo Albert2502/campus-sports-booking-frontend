@@ -10,6 +10,17 @@ export async function getFacilities() {
 }
 
 /**
+ * GET /facilities/{id}: 404 for an unknown or (except for the admin)
+ * inactive facility.
+ * @param {number|string} id
+ * @return {Promise<Object>}
+ */
+export async function getFacility(id) {
+  const { data } = await client.get(`/facilities/${id}`);
+  return data;
+}
+
+/**
  * GET /facilities?status=all (admin): every facility, whatever its status.
  * @return {Promise<Array<Object>>}
  */

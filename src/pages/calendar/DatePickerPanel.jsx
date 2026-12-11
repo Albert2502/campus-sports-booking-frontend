@@ -28,15 +28,17 @@ const monthStart = (date) => new Date(date.getFullYear(), date.getMonth(), 1);
  * before the 1st (UTC) and lasts the API's maximum of 31 days; slots are then
  * sorted into days by their Romanian date.
  * @param {Date} month first day of the month
+ * @param {number=} facilityId only this facility's slots
  * @return {Promise<Array<string>>} YYYY-MM-DD
  */
-async function freeDaysOf(month) {
+async function freeDaysOf(month, facilityId) {
   const from = new Date(
     Date.UTC(month.getFullYear(), month.getMonth(), 1) - 3 * HOUR_MS,
   );
   const slots = await getFreeSlotsBetween(
     from,
     new Date(from.getTime() + 31 * DAY_MS),
+    facilityId,
   );
   return [...new Set(slots.map((slot) => dayOf(slot.startsAt)))];
 }
@@ -46,22 +48,24 @@ async function freeDaysOf(month) {
  * desktop (Figma). Mounted only while open; closes with ×, Escape, a click
  * outside it or "Alege data", which reports the chosen day.
  * @param {{value: string, firstDay: string, onChoose: function(string),
- *     onClose: function}} props days as YYYY-MM-DD; days before `firstDay`
- *     cannot be chosen
+ *     onClose: function, facilityId: (number|undefined)}} props days as
+ *     YYYY-MM-DD; days before `firstDay` cannot be chosen; the dots show
+ *     the free slots of `facilityId`, or of every facility without it
  */
 export default function DatePickerPanel({
   value,
   firstDay,
   onChoose,
   onClose,
+  facilityId,
 }) {
   const [pending, setPending] = useState(value);
   const [month, setMonth] = useState(() => monthStart(toPickerDate(value)));
   const dialog = useRef(null);
 
   const freeDays = useQuery({
-    queryKey: ['free-days', fromPickerDate(month)],
-    queryFn: () => freeDaysOf(month),
+    queryKey: ['free-days', fromPickerDate(month), facilityId],
+    queryFn: () => freeDaysOf(month, facilityId),
   });
 
   useEffect(() => {

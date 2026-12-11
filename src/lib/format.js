@@ -58,6 +58,31 @@ export function monthlyRemainingText(user) {
 }
 
 /**
+ * The limit text of screen 03, for a slot in the current month or in a later
+ * one: a booking counts in its slot's month, and `bookingsThisMonth` says
+ * nothing about the later months.
+ * @param {{bookingsThisMonth: number, monthlyLimit: ?number}} user from
+ *     GET /users/me; a null `monthlyLimit` means the limit does not apply
+ * @param {{monthlyBookingLimit: number}} rules from GET /rules
+ * @param {boolean} isThisMonth
+ * @return {string}
+ */
+export function monthlyLimitText(user, rules, isThisMonth) {
+  const limit = rules.monthlyBookingLimit;
+  const bookings = limit === 1 ? 'o rezervare' : `${limit} rezervări`;
+  if (user.monthlyLimit === null) {
+    return monthlyRemainingText(user);
+  }
+  if (!isThisMonth) {
+    return `Poți face cel mult ${bookings} pe lună.`;
+  }
+  if (user.bookingsThisMonth >= limit) {
+    return `Ai atins limita de ${bookings} pe lună.`;
+  }
+  return monthlyRemainingText({ ...user, monthlyLimit: limit });
+}
+
+/**
  * The same numbers as a counter for the profile card ("1 din 1", Figma 09).
  * @param {{bookingsThisMonth: number, monthlyLimit: ?number}} user
  * @return {string}

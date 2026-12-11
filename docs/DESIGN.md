@@ -306,6 +306,21 @@ The dev server proxies `/api` and `/uploads` to the backend (default `http://loc
     service name `api`. Owner's decision. *Rejected:* running the Vite dev server in the
     container (not meant for serving a build); calling the API on another origin (needs CORS
     and helmet's same-origin policy relaxed for `/uploads`).
+15. **Screen 03 Detalii facilitate (2026-12-10, CB-19).** `/facilitati/:facilityId`, from
+    `GET /facilities/{id}` and `GET /slots?date&facilityId`: the pictures, details and, in
+    the "Rezervă" card, the day's slots; on phones the button is fixed above the menu.
+    - **"Rezervă" (Figma also says "Continuă") needs a free slot** and opens
+      `/rezervare/:slotId`, screen 04 (CB-33), which makes the booking; opening this screen
+      or choosing a slot holds nothing.
+    - `?interval=<slotId>` from screen 02 chooses that slot and its day at first; a slot that
+      is unknown, taken or of another facility is ignored. Another day drops the choice.
+      Slots that have started are not shown.
+    - **The limit text** takes the limit from `GET /rules` and the count from
+      `GET /users/me`; a null `monthlyLimit` there means no limit (teachers). A day in
+      another month shows only the limit, because `bookingsThisMonth` says nothing about it.
+      A blocked account sees until when instead. Reaching the limit does not disable the
+      button: the API decides. If the rules cannot be read, the text says so.
+    *Rejected:* making the booking here (its five-minute hold would start before the summary).
 
 ---
 

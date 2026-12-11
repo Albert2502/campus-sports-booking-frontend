@@ -23,7 +23,6 @@ export default function SelectionBar({ slot, pricePerHour }) {
           ? `${PRICE.format(slot.price)} lei`
           : priceText(pricePerHour)}
       </p>
-      {/* TODO(CB-19): screen 03 reads the chosen slot from ?interval=. */}
       <ButtonLink
         to={`/facilitati/${slot.facilityId}?interval=${slot.id}`}
         className="px-10"
