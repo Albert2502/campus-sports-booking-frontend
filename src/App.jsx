@@ -4,6 +4,8 @@ import AdminRoute from './components/AdminRoute';
 import ProtectedRoute from './components/ProtectedRoute';
 import AdminLayout from './layouts/AdminLayout';
 import UserLayout from './layouts/UserLayout';
+import BookingPage from './pages/BookingPage';
+import BookingsPage from './pages/BookingsPage';
 import CalendarPage from './pages/CalendarPage';
 import FacilityPage from './pages/FacilityPage';
 import HomePage from './pages/HomePage';
@@ -39,11 +41,8 @@ export default function App() {
         />
         <Route path="profil" element={<ProfilePage />} />
         <Route path="profil/parola" element={<ChangePasswordPage />} />
-        {/* TODO(CB-27): screen 06 Rezervările mele. */}
-        <Route
-          path="rezervari"
-          element={<NotReadyPage title="Rezervările mele" />}
-        />
+        <Route path="rezervari" element={<BookingsPage />} />
+        <Route path="rezervari/:bookingId" element={<BookingPage />} />
       </Route>
       <Route
         path="admin"
