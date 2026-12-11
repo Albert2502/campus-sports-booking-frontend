@@ -3,7 +3,7 @@
 Where the project actually stands, kept up to date as milestones land and issues get fixed.
 `docs/DESIGN.md` is the decision record and changes rarely; this file changes often.
 
-_Last updated: 2026-12-10._
+_Last updated: 2026-12-11._
 
 ## Current work
 
@@ -15,7 +15,7 @@ _None._
 | --- | --- | --- |
 | **M0** | Planning: docs, schema v3, contract update, Jira sync (done 2026-11-12: CB-2, 4, 14, 15, 21, 30 edited; CB-44, 45, 46 created) | Done 2026-11-13 (PR #1 merged; openapi also on Confluence "Document swagger", attachment v2) |
 | **M1** | Lab 6: CB-2 repo setup, CB-5 React app, CB-45 admin Facilities CRUD screen, CB-46 facility images UI | Done 2026-11-27: CB-2, CB-5 with CB-11 (PR #2, 2026-11-20, DESIGN §5, 1); CB-12 admin area (PR #6); CB-45 admin Facilities (PR #7); CB-46 facility images (PR #8) |
-| **M2** | MVP frontend tasks from Jira CB (planned after M1) | In progress: CB-17 calendar (PR #9), CB-18 date panel (PR #10), both merged 2026-11-27; CB-19 facility details (screen 03) |
+| **M2** | MVP frontend tasks from Jira CB (planned after M1) | In progress: CB-17 calendar (PR #9), CB-18 date panel (PR #10), both merged 2026-11-27; CB-19 facility details (screen 03); CB-27 my bookings (screen 06, 2026-12-11) |
 
 ## Bugs found and fixed
 
@@ -42,8 +42,8 @@ _None._
 - The production bundle is over Vite's 500 kB warning (520 kB, 163 kB gzipped) since the
   admin screen; splitting the admin routes with `React.lazy` would fix it. Not urgent for a
   local-only app.
-- `TODO(CB-27)` in `src/App.jsx`: "Rezervări" in the menu opens a "not ready" page until
-  screen 06 exists.
+- `TODO(CB-26)` in `src/App.jsx`: `/rezervari/:bookingId` (opened by "Detalii" on screen 06)
+  is a "not ready" page until screen 05 exists.
 - `TODO(CB-33)` in `src/App.jsx`: "Rezervă" on screen 03 opens `/rezervare/:slotId`, a "not
   ready" page until screen 04 makes the booking.
 - Screen 03 needs `GET /rules` (backend CB-25, PR #14); against an older backend its limit
@@ -60,6 +60,11 @@ _None._
   flow tests are still to write. Screens 00 and 01 have no automated tests yet.
 
 ## Not yet verified
+
+- Screen 06 (CB-27) was not compared with the browser against the real backend, only with the
+  Figma screenshots and tests. Figma shows three tabs (Viitoare, Trecute, Anulate) and a
+  facility image; the task and the API give two tabs (Viitoare, Istoric) and the booking list
+  has no image, so both are left out.
 
 - Screen 03 was compared with the Figma frames "03" by eye at 390 and 1440 px, against the
   real API, not with the inspector.
