@@ -24,3 +24,28 @@ export const BOOKING_BADGE_STYLES = {
 export function bookingWhen(slot) {
   return `${formatDate(slot.startsAt)} · ${formatTime(slot.startsAt)}–${formatTime(slot.endsAt)}`;
 }
+
+export const PARTICIPANT_STATUS_LABELS = {
+  invited: 'Invitat',
+  joined: 'Înscris',
+  declined: 'A refuzat',
+  removed: 'Scos din rezervare',
+};
+
+/**
+ * The free-cancellation line, from the API's `freeCancelUntil` (null once
+ * the booking no longer holds its slot).
+ * @param {?string} freeCancelUntil
+ * @param {Date=} now
+ * @return {?string}
+ */
+export function freeCancelText(freeCancelUntil, now = new Date()) {
+  if (!freeCancelUntil) {
+    return null;
+  }
+  const until = new Date(freeCancelUntil);
+  const when = `${formatDate(until)}, ${formatTime(until)}`;
+  return until < now
+    ? `Anularea gratuită a fost posibilă până la ${when}.`
+    : `Poți anula gratuit până la ${when}.`;
+}

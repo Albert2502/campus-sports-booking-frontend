@@ -79,6 +79,11 @@ const table = () => screen.findByRole('table', { name: 'Rezervări' });
 describe('screen 06 Rezervările mele', () => {
   test('lists the upcoming bookings first, as cards and as a table', async () => {
     answerBookings(() => page([UPCOMING]));
+    server.use(
+      http.get('/api/v1/bookings/1', () =>
+        HttpResponse.json({ ...UPCOMING, facility: {}, participants: [] }),
+      ),
+    );
     open();
     const rows = within(await table()).getAllByRole('row');
     expect(rows).toHaveLength(2);
@@ -171,6 +176,11 @@ describe('screen 06 Rezervările mele', () => {
 
   test('Detalii opens the booking', async () => {
     answerBookings(() => page([UPCOMING]));
+    server.use(
+      http.get('/api/v1/bookings/1', () =>
+        HttpResponse.json({ ...UPCOMING, facility: {}, participants: [] }),
+      ),
+    );
     open();
     const row = within(await table()).getAllByRole('row')[1];
     await userEvent.click(
