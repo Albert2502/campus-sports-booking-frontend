@@ -26,7 +26,13 @@ export default [
     },
   },
   {
-    files: ['vite.config.js', 'eslint.config.js'],
+    files: ['cypress/**/*.js'],
+    languageOptions: {
+      globals: { ...globals.mocha, cy: 'readonly', Cypress: 'readonly' },
+    },
+  },
+  {
+    files: ['vite.config.js', 'eslint.config.js', 'cypress.config.js'],
     languageOptions: { globals: { ...globals.node } },
   },
   prettier,

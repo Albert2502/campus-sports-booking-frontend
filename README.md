@@ -25,6 +25,18 @@ Other scripts: `npm run build`, `npm run lint`, `npm run format`.
 - Data model: `docs/erd.png`
 - Working agreement for contributors and AI tools: `AGENTS.md`
 
+## End-to-end test (Cypress)
+
+`cypress/e2e/login-calendar.cy.js` signs in as Ana, opens the calendar, picks a
+free football slot for tomorrow and logs out, against the real API (no mocks).
+
+1. In the backend: start it and load the demo data (`npm run db:demo`, or
+   `docker compose exec api npm run db:demo` with Docker).
+2. Here: `npm run dev` (the test expects http://localhost:5173).
+3. `npm run cypress:run` (headless) or `npm run cypress:open` (watch it in a
+   browser). To test the Docker build instead:
+   `CYPRESS_BASE_URL=http://localhost:8080 npm run cypress:run`.
+
 ## Run with Docker
 
 The frontend has no compose file of its own: the backend's compose files build

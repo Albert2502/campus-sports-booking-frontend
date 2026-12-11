@@ -15,7 +15,7 @@ _None._
 | --- | --- | --- |
 | **M0** | Planning: docs, schema v3, contract update, Jira sync (done 2026-11-12: CB-2, 4, 14, 15, 21, 30 edited; CB-44, 45, 46 created) | Done 2026-11-13 (PR #1 merged; openapi also on Confluence "Document swagger", attachment v2) |
 | **M1** | Lab 6: CB-2 repo setup, CB-5 React app, CB-45 admin Facilities CRUD screen, CB-46 facility images UI | Done 2026-11-27: CB-2, CB-5 with CB-11 (PR #2, 2026-11-20, DESIGN §5, 1); CB-12 admin area (PR #6); CB-45 admin Facilities (PR #7); CB-46 facility images (PR #8) |
-| **M2** | MVP frontend tasks from Jira CB (planned after M1) | In progress: CB-17 calendar (PR #9), CB-18 date panel (PR #10), both merged 2026-11-27; CB-19 facility details (screen 03); CB-27 my bookings (screen 06) and CB-26 booking confirmed (screen 05), 2026-12-11 |
+| **M2** | MVP frontend tasks from Jira CB (planned after M1) | In progress: CB-17 calendar (PR #9), CB-18 date panel (PR #10), both merged 2026-11-27; CB-19 facility details (screen 03, PR #13, merged 2026-12-11); CB-27 my bookings (screen 06) and CB-26 booking confirmed (screen 05), 2026-12-11; CB-77 Cypress e2e test login → calendar (Lab 10) |
 
 ## Bugs found and fixed
 
@@ -62,6 +62,8 @@ _None._
 
 ## Not yet verified
 
+- Cypress e2e test (CB-77): passes against the Vite dev server and the local API with the demo
+  data (2026-12-11); not run against the Docker build (`CYPRESS_BASE_URL=http://localhost:8080`).
 - Screens 06 (CB-27) and 05 (CB-26) were only tested with MSW; not opened in a browser, not
   run against the real backend and not compared with Figma by eye. Figma shows three tabs (Viitoare, Trecute, Anulate) and a
   facility image; the task and the API give two tabs (Viitoare, Istoric) and the booking list
@@ -70,7 +72,6 @@ _None._
   echipa" (other tasks, no API use yet); "Anulează" on the screen 06 card is also left out
   (cancelling is on screen 05). Screen 05 shows the deadline from the API's `freeCancelUntil`
   instead of computing it from `GET /rules`.
-
 - Screen 03 was compared with the Figma frames "03" by eye at 390 and 1440 px, against the
   real API, not with the inspector.
 - Docker image (CB-52): not built in the dev container (no Docker or nginx). The owner ran the
