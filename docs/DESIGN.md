@@ -321,6 +321,15 @@ The dev server proxies `/api` and `/uploads` to the backend (default `http://loc
       A blocked account sees until when instead. Reaching the limit does not disable the
       button: the API decides. If the rules cannot be read, the text says so.
     *Rejected:* making the booking here (its five-minute hold would start before the summary).
+16. **End-to-end tests with Cypress (2026-12-11, CB-77).** Lab 10 asks for a Cypress UI
+    test, so `cypress` (16.4) is a dev dependency (agreed with the owner). The tests run
+    against the real backend with the demo data, not MSW: they check the whole stack, and the
+    names and prices they expect come from the backend's `db/seed.sql`. They live in
+    `cypress/e2e/` (`.cy.js`, so Vitest does not pick them up); `supportFile` is off until a
+    second test needs shared commands. `baseUrl` is the Vite dev server; `CYPRESS_BASE_URL`
+    switches to the Docker build.
+    *Rejected:* Playwright (the lab names Cypress); MSW fixtures (would only repeat the
+    Vitest tests).
 
 ---
 

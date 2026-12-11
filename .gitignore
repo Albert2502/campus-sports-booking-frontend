@@ -17,3 +17,5 @@ Thumbs.db
 # Add stack-specific entries below (node_modules/, dist/, __pycache__/, target/, ...)
 node_modules/
 dist/
+cypress/screenshots/
+cypress/videos/
