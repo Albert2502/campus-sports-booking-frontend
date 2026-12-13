@@ -211,3 +211,18 @@ describe('screen 05 Rezervare confirmată', () => {
     ).toBeInTheDocument();
   });
 });
+
+describe('pending booking', () => {
+  test('the captain sees the Plătește link', async () => {
+    setup({ booking: { ...BOOKING, status: 'pending' } });
+    expect(
+      await screen.findByRole('link', { name: 'Plătește' }),
+    ).toHaveAttribute('href', '/rezervari/7/plata');
+  });
+
+  test('a player who is not the captain does not', async () => {
+    setup({ me: DAN, booking: { ...BOOKING, status: 'pending' } });
+    await screen.findByRole('heading', { name: 'Rezervare în așteptare' });
+    expect(screen.queryByRole('link', { name: 'Plătește' })).toBeNull();
+  });
+});

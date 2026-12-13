@@ -3,7 +3,7 @@
 Where the project actually stands, kept up to date as milestones land and issues get fixed.
 `docs/DESIGN.md` is the decision record and changes rarely; this file changes often.
 
-_Last updated: 2026-12-11._
+_Last updated: 2026-12-13._
 
 ## Current work
 
@@ -15,7 +15,7 @@ _None._
 | --- | --- | --- |
 | **M0** | Planning: docs, schema v3, contract update, Jira sync (done 2026-11-12: CB-2, 4, 14, 15, 21, 30 edited; CB-44, 45, 46 created) | Done 2026-11-13 (PR #1 merged; openapi also on Confluence "Document swagger", attachment v2) |
 | **M1** | Lab 6: CB-2 repo setup, CB-5 React app, CB-45 admin Facilities CRUD screen, CB-46 facility images UI | Done 2026-11-27: CB-2, CB-5 with CB-11 (PR #2, 2026-11-20, DESIGN §5, 1); CB-12 admin area (PR #6); CB-45 admin Facilities (PR #7); CB-46 facility images (PR #8) |
-| **M2** | MVP frontend tasks from Jira CB (planned after M1) | In progress: CB-17 calendar (PR #9), CB-18 date panel (PR #10), both merged 2026-11-27; CB-19 facility details (screen 03, PR #13, merged 2026-12-11); CB-27 my bookings (screen 06) and CB-26 booking confirmed (screen 05), 2026-12-11; CB-77 Cypress e2e test login → calendar (Lab 10) |
+| **M2** | MVP frontend tasks from Jira CB (planned after M1) | In progress: CB-17 calendar (PR #9), CB-18 date panel (PR #10), both merged 2026-11-27; CB-19 facility details (screen 03, PR #13, merged 2026-12-11); CB-27 my bookings (screen 06) and CB-26 booking confirmed (screen 05), 2026-12-11; CB-77 Cypress e2e test login → calendar (Lab 10); CB-33 screen 04 and the simulated payment page (2026-12-13) |
 
 ## Bugs found and fixed
 
@@ -34,6 +34,11 @@ _None._
 
 ## Open issues
 
+- Payment page (CB-33): after a declined payment, "Anulează rezervarea" answers 422
+  `CANCEL_WINDOW_PASSED` when the slot starts in under 4 hours, because the captain's free
+  cancellation window (backend CB-24) also covers unpaid pending bookings. The user can retry
+  the payment, or the hold releases the slot after 10 minutes. Accepted by the owner
+  (2026-12-13); not fixed for now.
 - Three "edit mode" upload tests in `src/pages/admin/FacilityImages.test.jsx` fail on this
   machine, on an untouched `main` too (seen 2026-12-10, CB-19): in the mocked server,
   Node's form parser fails an assertion on jsdom's `File`. The app itself is not affected.
@@ -53,8 +58,10 @@ _None._
 - `TODO(CB-31)` in `src/pages/BookingPage.jsx`: screen 05 shows a "QR code not available yet"
   note to the captain of a confirmed booking; the QR image comes with backend CB-31
   (`GET /bookings/{id}/qr`).
-- `TODO(CB-33)` in `src/App.jsx`: "Rezervă" on screen 03 opens `/rezervare/:slotId`, a "not
-  ready" page until screen 04 makes the booking.
+- `TODO(CB-29)` in `src/pages/SummaryPage.jsx` and `src/pages/PaymentPage.jsx`: payments go
+  through the backend's simulated processor (DESIGN §5, 17); the real provider replaces the
+  box. The payment page needs backend CB-30 (branch `feature/CB-30-payments`).
+- `src/pages/NotReadyPage.jsx` is unused since CB-33; kept until someone agrees to delete it.
 - Screen 03 needs `GET /rules` (backend CB-25, PR #14); against an older backend its limit
   text only says that the limit could not be read.
 - The production bundle is 502 kB, just over Vite's 500 kB warning, with the calendar

@@ -12,10 +12,11 @@ import HomePage from './pages/HomePage';
 import LoginPage from './pages/LoginPage';
 import ChangePasswordPage from './pages/ChangePasswordPage';
 import ForgotPasswordPage from './pages/ForgotPasswordPage';
-import NotReadyPage from './pages/NotReadyPage';
 import FacilitiesPage from './pages/admin/FacilitiesPage';
+import PaymentPage from './pages/PaymentPage';
 import ProfilePage from './pages/ProfilePage';
 import ResetPasswordPage from './pages/ResetPasswordPage';
+import SummaryPage from './pages/SummaryPage';
 
 export default function App() {
   return (
@@ -34,15 +35,12 @@ export default function App() {
         <Route index element={<HomePage />} />
         <Route path="calendar" element={<CalendarPage />} />
         <Route path="facilitati/:facilityId" element={<FacilityPage />} />
-        {/* TODO(CB-33): screen 04 Sumar și plată, which makes the booking. */}
-        <Route
-          path="rezervare/:slotId"
-          element={<NotReadyPage title="Sumar și plată" />}
-        />
+        <Route path="rezervare/:slotId" element={<SummaryPage />} />
         <Route path="profil" element={<ProfilePage />} />
         <Route path="profil/parola" element={<ChangePasswordPage />} />
         <Route path="rezervari" element={<BookingsPage />} />
         <Route path="rezervari/:bookingId" element={<BookingPage />} />
+        <Route path="rezervari/:bookingId/plata" element={<PaymentPage />} />
       </Route>
       <Route
         path="admin"
