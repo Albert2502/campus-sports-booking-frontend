@@ -1,6 +1,6 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useState } from 'react';
-import { useParams } from 'react-router';
+import { useLocation, useParams } from 'react-router';
 
 import { getBooking } from '../api/bookings';
 import { errorMessage } from '../api/errors';
@@ -68,6 +68,7 @@ function Participants({ participants }) {
 export default function BookingPage() {
   const { bookingId } = useParams();
   const { user } = useAuth();
+  const notice = useLocation().state?.notice;
   const queryClient = useQueryClient();
   const [dialogOpen, setDialogOpen] = useState(false);
 
@@ -117,6 +118,11 @@ export default function BookingPage() {
       <h1 className="text-[28px] font-bold md:text-[32px]">
         {TITLES[data.status]}
       </h1>
+      {notice && (
+        <p role="status" className="font-bold text-[#166534]">
+          {notice}
+        </p>
+      )}
       <div className="flex flex-col gap-4 md:grid md:grid-cols-[300px_1fr] md:items-start md:gap-6">
         {isCaptain && isConfirmed && (
           <Card>
@@ -151,6 +157,9 @@ export default function BookingPage() {
             </p>
           )}
           {deadline && <p className="text-sm text-text-secundar">{deadline}</p>}
+          {isCaptain && data.status === 'pending' && (
+            <ButtonLink to={`/rezervari/${data.id}/plata`}>Plătește</ButtonLink>
+          )}
           {canCancel && (
             <Button variant="outline" onClick={() => setDialogOpen(true)}>
               Anulează rezervarea

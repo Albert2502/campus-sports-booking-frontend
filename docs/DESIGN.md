@@ -330,6 +330,22 @@ The dev server proxies `/api` and `/uploads` to the backend (default `http://loc
     switches to the Docker build.
     *Rejected:* Playwright (the lab names Cypress); MSW fixtures (would only repeat the
     Vitest tests).
+17. **Screen 04 Sumar și plată and a simulated payment page (2026-12-13, CB-33).**
+    - `/rezervare/:slotId` follows Figma (steps "1 Selecție · 2 Plată · 3 Confirmare",
+      the "Rezervarea ta" card) and makes the booking with "Confirmă rezervarea"
+      (`POST /bookings`): a free slot goes to screen 05, a paid one to
+      `/rezervari/:id/plata`.
+    - **No card form (owner's decision):** Figma's payment methods and card fields are left
+      out. The payment page shows the amount, the hold deadline and a box "Procesator de
+      plăți (simulat)" (`TODO(CB-29)`) with "Plătește X lei" and "Simulează plată
+      refuzată"; the backend simulates the processor (backend DESIGN §5, 17). Accepted →
+      "Plata a fost acceptată" and "Vezi rezervarea"; declined → the message with "Încearcă
+      din nou" or "Anulează rezervarea" (back to the facility to pick another interval).
+    - Screen 05 gets "Plătește" for the captain of a pending booking.
+    - "Anulare gratuită până la …" is shown only once the booking exists (`freeCancelUntil`),
+      not computed on screen 04 from the rules.
+    *Rejected:* a fake card form; a page that only shows "accepted" without telling the
+    server (the booking would expire after its hold).
 
 ---
 

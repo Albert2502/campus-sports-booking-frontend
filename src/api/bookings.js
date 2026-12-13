@@ -37,3 +37,34 @@ export async function cancelBooking(id) {
   const { data } = await client.post(`/bookings/${id}/cancel`);
   return data;
 }
+
+/**
+ * POST /bookings: books the slot for the signed-in user as captain. The
+ * booking is `pending` (hold until `holdExpiresAt`) when the slot costs
+ * money, `confirmed` when it is free. Errors: 409 SLOT_TAKEN or
+ * FACILITY_CLOSED, 422 MONTHLY_LIMIT_REACHED or SLOT_IN_PAST, 403
+ * ACCOUNT_BLOCKED, 404 NOT_FOUND.
+ * @param {number|string} slotId
+ * @return {Promise<Object>} the created booking
+ */
+export async function createBooking(slotId) {
+  const { data } = await client.post('/bookings', { slotId: Number(slotId) });
+  return data;
+}
+
+/**
+ * POST /bookings/{id}/payments: pays a pending booking. The payment processor
+ * is simulated by the API (`tok_test_decline` is declined, any other token
+ * accepted). Errors: 402 PAYMENT_DECLINED (the booking stays pending), 409
+ * ALREADY_PAID or ALREADY_CANCELLED, 403 FORBIDDEN.
+ * @param {number|string} id
+ * @param {string} providerToken
+ * @return {Promise<{payment: Object, booking: Object}>}
+ */
+export async function payBooking(id, providerToken) {
+  const { data } = await client.post(`/bookings/${id}/payments`, {
+    method: 'card',
+    providerToken,
+  });
+  return data;
+}
