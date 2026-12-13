@@ -52,4 +52,50 @@ describe('screen 01 Autentificare', () => {
       await screen.findByRole('heading', { name: /Bun venit, Ana/ }),
     ).toBeInTheDocument();
   });
+  test('after signing out from a page, the next login opens the main page', async () => {
+    const admin = {
+      id: 1,
+      fullName: 'Administrator Campus',
+      email: 'admin@campus.test',
+      role: 'admin',
+      status: 'active',
+      blockedUntil: null,
+      bookingsThisMonth: 0,
+      monthlyLimit: null,
+      noShowCount: 0,
+    };
+    const ana = {
+      ...admin,
+      id: 2,
+      fullName: 'Ana Popescu',
+      email: 'ana@campus.test',
+      role: 'student',
+      monthlyLimit: 1,
+    };
+    let current = admin;
+    server.use(
+      http.post('/api/v1/auth/login', () => {
+        current = ana;
+        return HttpResponse.json({ token: 't2', expiresAt: null, user: ana });
+      }),
+      http.get('/api/v1/users/me', () => HttpResponse.json(current)),
+      http.get('/api/v1/facilities', () => HttpResponse.json([])),
+    );
+    renderApp({ route: '/admin/facilitati', token: 't1' });
+    const u = userEvent.setup();
+    const [logout] = await screen.findAllByRole('button', { name: 'Ieșire' });
+    await u.click(logout);
+
+    await u.type(
+      await screen.findByLabelText('Email instituțional'),
+      'ana@campus.test',
+    );
+    await u.type(screen.getByLabelText('Parolă'), 'parola123');
+    await u.click(screen.getByRole('button', { name: 'Autentificare' }));
+
+    expect(
+      await screen.findByRole('heading', { name: /Bun venit, Ana/ }),
+    ).toBeInTheDocument();
+    expect(screen.queryByText('Acces interzis')).not.toBeInTheDocument();
+  });
 });

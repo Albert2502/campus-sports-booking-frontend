@@ -23,6 +23,14 @@ _None._
   of that page. Cause: `LoginPage` redirected to `/` as soon as the user was set, before the
   submit handler navigated to the saved page. Fix: one redirect, to `location.state.from`
   or `/`.
+- **Frontend, CB-78:** after signing out from a protected page, the next login (any user)
+  opened that page instead of "Acasă" (admin → `/profil`, Ana → `/admin/facilitati` with
+  "Acces interzis"). Found by the Playwright run on the live site (Testiny TR-1). Cause:
+  after sign-out `ProtectedRoute` sent the page as `state.from` to `/login`. Fix:
+  `AuthContext` keeps a `signedOut` flag set by `logout` and cleared by `login`;
+  `ProtectedRoute` drops `from` while it is set. A first fix (navigate to `/login` in
+  `logout`) did not work: React Router applies the navigation as a transition, after the
+  signed-out render.
 
 ## Open issues
 
